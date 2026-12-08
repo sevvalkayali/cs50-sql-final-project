@@ -82,60 +82,9 @@ CREATE TABLE
         FOREIGN key ("employee_id") REFERENCES "employees" ("id")
     );
 
---Represent Visit Logs
-CREATE TABLE IF NOT EXISTS "visit_logs"(
-    "id" INTEGER NOT NULL PRIMARY KEY,
-    "visit_id" INTEGER,
-    "action" TEXT,
-    "created_at" DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY ("visit_id") references "visits"("id")
-);
 
--- Speeds up retrieving logs for a specific visit.
-CREATE INDEX "visit_logs_visit_id_index"
-ON "visit_logs" ("visit_id");
 
-CREATE INDEX "visits_employee_id_index" ON "visits" ("employee_id");
 
-CREATE INDEX "appointment_date_index" ON "appointments" ("appointment_date");
-
-CREATE INDEX "active_visits_index" ON "visits" ("employee_id")
-WHERE
-    "check_out" IS NULL;
-
-CREATE INDEX "visitor_name_index"
-ON "visitors" ("last_name", "first_name");
-
--- automatically creates a log when a visitor checks in.
-CREATE TRIGGER "visitor_check_in_log"
-AFTER INSERT ON "visits"
-FOR EACH ROW
-BEGIN
-INSERT INTO "visit_logs"(
-    "visit_id",
-    "action"
-)
-VALUES(
-    NEW.id,
-    'check_in'
-);
-END;
-
--- automatically creates a log when a visitor checks out.
-CREATE TRIGGER "visitor_check_out_log"
-AFTER UPDATE OF "check_out" ON "visits"
-FOR EACH ROW
-WHEN NEW.check_out IS NOT NULL
-AND OLD.check_out IS NULL
-BEGIN INSERT INTO "visit_logs"(
-    "visit_id",
-    "action"
-)
-VALUES(
-    NEW.id,
-    'check_out'
-);
-END;
 
 --
 CREATE TRIGGER "appointment_complete"

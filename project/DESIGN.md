@@ -5,27 +5,46 @@ By Şevval KAYALI
 Video overview: <URL HERE>
 
 ## Scope
+The purpose of this Visitor Management and Reporting database is to transform the paper-based visitor recording system into a digital one. The system aims to make visitor tracking more accessible and efficient by transforming paper-based records into usable and analyzable data.
 
-The purpose of this database is to manage and track visitors entering and leaving a company. The system stores visitor information, the employees they are visiting, the purpose of their visits, and their arrival and departure times.
+The database is designed to reduce paper consumption and provide faster access to historical visitor records. It aims to support daily, weekly, and monthly reporting, allowing companies to analyze visitor traffic, frequent visitors, visits to employees, and average visit duration.
 
-In addition, the database supports daily, weekly, and monthly reports to help management monitor visitor traffic more efficiently. These reports provide insights into visitor activity, employee visits, and overall visitor patterns within the company.
+The intended users of the database are reception staff and company managers. Reception staff are responsible for registering visitors, creating visit records, and recording arrival and departure times. Company managers can use visitor reports to analyze visitor activity and support operational decision-making.
 
 The database includes the following entities:
 
-* Visitors,including their basic informations and the company/organizations they represent.
-* Companies,including the names and types of organizations associated with visitors.
-* Employees,including their names,departments and positions.
-* Departments,representing the different departments within the company.
-* Visits,including the visitor,the employee they are meeting. The purpose of the visit,entry and exist times and additional notes.
+* Visitors: Basic visitor information and the companies they represent.
 
-Out of scope are employee salaries,financial records,payroll information and other data unrelated to visitor management. 
+* Companies: Information about organizations associated with visitors.
+
+* Employees: Employee names, departments, and positions.
+
+* Departments: Different departments within the company.
+
+* Visit Types: Categories representing different purposes of visits.
+
+* Appointments: Information about scheduled visits and their statuses.
+
+* Visits: Information about actual visits, including scheduled and walk-in visits, arrival and departure times, and additional notes.
+
+Financial information, employee salaries, sensitive personal information, and other data unrelated to visitor management are outside the scope of this database.
 
 ## Functional Requirements
 
-In this section you should answer the following questions:
-
-* What should a user be able to do with your database?
-* What's beyond the scope of what a user should be able to do with your database?
+* Reception staff can create visit records.
+* Reception staff can schedule an appointment.
+* Reception staff can update the visit records upon check_out.
+* reception staff can update the appointment in case os cancellation or no show. 
+* Manager can access the records of visitors who are currently in the company.
+* Manager can access the past records.
+* Manager can see the average visit duration per employee.
+* Manager can see the most frequently visited employee.
+* Manager can see the the most frequent visitor.
+* Manager can see daily, weekly, and monthly reports of the records.
+* Admin can create new employee.
+* Admin can create new department.
+* Admin can soft delete an employee record.
+* Admin can perform CRUD operations within the database.
 
 ## Representation
 
