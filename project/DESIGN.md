@@ -1,16 +1,24 @@
 # Design Document
 
-By YOUR NAME HERE
+By Şevval KAYALI
 
 Video overview: <URL HERE>
 
 ## Scope
 
-In this section you should answer the following questions:
+The purpose of this database is to manage and track visitors entering and leaving a company. The system stores visitor information, the employees they are visiting, the purpose of their visits, and their arrival and departure times.
 
-* What is the purpose of your database?
-* Which people, places, things, etc. are you including in the scope of your database?
-* Which people, places, things, etc. are *outside* the scope of your database?
+In addition, the database supports daily, weekly, and monthly reports to help management monitor visitor traffic more efficiently. These reports provide insights into visitor activity, employee visits, and overall visitor patterns within the company.
+
+The database includes the following entities:
+
+* Visitors,including their basic informations and the company/organizations they represent.
+* Companies,including the names and types of organizations associated with visitors.
+* Employees,including their names,departments and positions.
+* Departments,representing the different departments within the company.
+* Visits,including the visitor,the employee they are meeting. The purpose of the visit,entry and exist times and additional notes.
+
+Out of scope are employee salaries,financial records,payroll information and other data unrelated to visitor management. 
 
 ## Functional Requirements
 
