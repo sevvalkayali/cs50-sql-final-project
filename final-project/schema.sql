@@ -149,8 +149,8 @@ SELECT employees.name as 'employee name',visitors.name as
 FROM visits 
 JOIN employees ON visits.employee_id=employees.id
 JOIN visitors ON visits.visitor_id=visitors.id
-JOIN visit_types ON visits.visit_type_id=visit_types.id
-WHERE "visits"."employee_id"=(SELECT "id" FROM "employees" WHERE "name"='Bill GATES');
+JOIN visit_types ON visits.visit_type_id=visit_types.id;
+
 
 
 --view for viewing all of the average visit durations per employee had

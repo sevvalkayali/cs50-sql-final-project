@@ -103,10 +103,12 @@ As detailed by the diagram:
 
 ## Optimizations
 
-Per the typical queries in `queries.sql`, it is common for users of the database to access all submissions submitted by any particular student. For that reason, indexes are created on the `first_name`, `last_name`, and `github_username` columns to speed the identification of students by those columns.
+Per the typical queries in `queries.sql`, reception staff and company managers frequently filter and aggregate visit records by host employee, visitor, and date range. For that reason, indexes are created on the `employee_id`, `visitor_id`, and `check_in` columns in the `visits` table to avoid full table scans when retrieving employee visit histories, identifying frequent visitors, and generating daily, weekly, or monthly traffic reports. Similarly, a composite index is created on the `status` and `scheduled_for` columns in the `appointments` table to speed up filtering upcoming and in-progress appointments, while a composite index on `department_id` and `position_id` in the `employees` table accelerates cross-department reporting joins.
 
-Similarly, it is also common practice for a user of the database to concerned with viewing all students who submitted work to a particular problem. As such, an index is created on the `name` column in the `problems` table to speed the identification of problems by name.
+To optimize real-time facility occupancy checks, a partial index is created on the `check_out` column in the `visits` table (`WHERE check_out IS NULL`). Because active visits represent only a small fraction of historical records, this partial index keeps memory overhead minimal while making current visitor lookups nearly instantaneous. In addition to indexing, three views—`active_visitors`, `employee_visit_record`, and `employee_avg_visit_record`—are defined to encapsulate recurring multi-table joins and `julianday()` duration calculations, allowing end users to retrieve complex operational reports with simple `SELECT` statements.
 
 ## Limitations
 
-The current schema assumes individual submissions. Collaborative submissions would require a shift to a many-to-many relationship between students and submissions.
+The current schema assumes individual visits and appointments occurring between a single visitor and a single host employee. Group meetings involving multiple company employees or multi-person visitor delegations cannot be represented under a single unified event without shifting to a many-to-many relationship using junction tables between visits and participants.
+
+Furthermore, because the `name` columns in both `visitors` and `employees` enforce a `UNIQUE` constraint and the schema omits secondary personal identifiers such as email addresses, phone numbers, or national ID numbers, the database cannot represent two distinct individuals who share the exact same full name. Finally, the design models a single physical facility and does not track physical security details such as temporary visitor badge numbers, access card assignments, or multi-branch office locations.
